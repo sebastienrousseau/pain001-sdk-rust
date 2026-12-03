@@ -5,6 +5,12 @@
 Direction, not commitments. The suite releases in lockstep, one `0.0.1`
 step at a time; this crate follows core's method surface.
 
+## 0.0.92 (released 2026-12-03)
+
+- In lockstep with pain001 0.0.92: CI tests against it, and the
+  vendored conformance kit matches its `conformance/`.
+- CodeQL runs with `github/codeql-action` 4.39.5.
+
 ## 0.0.91 (released 2026-11-25)
 
 - In lockstep with pain001 0.0.91: CI tests against it, and the
