@@ -63,7 +63,7 @@
 
 ```toml
 [dependencies]
-pain001-sdk = "0.0.91"
+pain001-sdk = "0.0.92"
 ```
 
 Every release from 0.0.88 on is on crates.io. To try unreleased work,

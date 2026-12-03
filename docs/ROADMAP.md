@@ -5,6 +5,12 @@
 Direction, not commitments. The suite releases in lockstep, one `0.0.1`
 step at a time; this crate follows core's method surface.
 
+## 0.0.92 (this release)
+
+- In lockstep with pain001 0.0.92: CI tests against it once core
+  0.0.92 is on PyPI, and the vendored conformance kit matches its
+  `conformance/`.
+
 ## 0.0.91 (released 2026-11-25)
 
 - In lockstep with pain001 0.0.91: CI tests against it, and the
