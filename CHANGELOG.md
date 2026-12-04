@@ -7,7 +7,12 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance by 0.0.1 in lockstep with the pain001 suite. The
 first release was 0.0.88.
 
-## [Unreleased]
+## [0.0.93] - 2026-12-04
+
+Release 0.0.93 in lockstep with the pain001 suite. The vendored
+conformance kit is unchanged: core's `conformance/` is identical between
+0.0.92 and 0.0.93. CI runs against the pain001 0.0.93 server, pinned in
+`ci/server-requirements.in`.
 
 ### Changed
 
@@ -17,6 +22,10 @@ first release was 0.0.88.
   v0.0.92 tag but was not in the key list at that commit, so
   `git verify-tag v0.0.92` fails against the `KEYS.asc` the tag points
   at and succeeds against this one.
+- The version moves to 0.0.93 in `Cargo.toml`, both lockfiles,
+  `CITATION.cff`, the `SECURITY.md` and `SUPPORT.md` support tables, the
+  README and manual install snippets, the bug report form, the
+  `KEYS.asc` example and the packaging guide's commands.
 
 ## [0.0.92] - 2026-12-03
 

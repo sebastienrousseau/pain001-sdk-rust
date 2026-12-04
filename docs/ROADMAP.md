@@ -5,6 +5,12 @@
 Direction, not commitments. The suite releases in lockstep, one `0.0.1`
 step at a time; this crate follows core's method surface.
 
+## 0.0.93 (released 2026-12-04)
+
+- In lockstep with pain001 0.0.93: CI tests against it, and the
+  vendored conformance kit matches its `conformance/`.
+- `KEYS.asc` trusts the key that signed the v0.0.92 tag.
+
 ## 0.0.92 (released 2026-12-03)
 
 - In lockstep with pain001 0.0.92: CI tests against it, and the
