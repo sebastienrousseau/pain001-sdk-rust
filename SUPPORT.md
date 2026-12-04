@@ -17,8 +17,8 @@
 
 | Version | Status | Supported |
 | :--- | :--- | :--- |
-| `0.0.92` | Current | Yes |
-| `0.0.91` | Prior | No: upgrade to 0.0.92 |
+| `0.0.93` | Current | Yes |
+| `0.0.92` | Prior | No: upgrade to 0.0.93 |
 
 The latest release is supported. Versions advance by `0.0.1` in lockstep
 with the pain001 suite, so upgrading is the fix for an older one.
