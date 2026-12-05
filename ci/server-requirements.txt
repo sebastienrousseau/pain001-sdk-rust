@@ -346,9 +346,9 @@ opentelemetry-api==1.45.2 \
     # via
     #   fastapi
     #   pain001
-pain001==0.0.93 \
-    --hash=sha256:87678f7c3758b472e383657eb6c31604a52d4353b946cebd09f4e33677d39272 \
-    --hash=sha256:edc9b93c81c9e688469c7b70af7bfa622c40a370f6aa7a4388e2a14fc0235733
+pain001==0.0.94 \
+    --hash=sha256:16afd28c55726dc58e7fffcd095f4a482a2115aed0767f51c8d9a06fd0fb274b \
+    --hash=sha256:d76c978a83efe80a8d27339676e2f97264fcd1472602a019935b83e5e6848056
     # via -r ci/server-requirements.in
 pydantic==2.14.3 \
     --hash=sha256:1054f237f4d4733e5a30e1e2333bd33a2004ab9ab1510bd053a9a31bb48e232d \
