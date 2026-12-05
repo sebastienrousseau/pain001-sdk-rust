@@ -7,6 +7,21 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance by 0.0.1 in lockstep with the pain001 suite. The
 first release was 0.0.88.
 
+## [0.0.94] - 2026-12-05
+
+Release 0.0.94 in lockstep with the pain001 suite. Nothing changed in
+this crate beyond the version. The vendored conformance kit is
+unchanged: core's `conformance/` is identical between 0.0.93 and
+0.0.94. CI runs against the pain001 0.0.94 server, pinned in
+`ci/server-requirements.in`.
+
+### Changed
+
+- The version moves to 0.0.94 in `Cargo.toml`, both lockfiles,
+  `CITATION.cff`, the `SECURITY.md` and `SUPPORT.md` support tables, the
+  README and manual install snippets, the bug report form, the
+  `KEYS.asc` example and the packaging guide's commands.
+
 ## [0.0.93] - 2026-12-04
 
 Release 0.0.93 in lockstep with the pain001 suite. The vendored
