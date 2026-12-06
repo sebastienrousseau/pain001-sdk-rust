@@ -9,6 +9,16 @@ first release was 0.0.88.
 
 ## [Unreleased]
 
+### Added
+
+- Suite Consistency (`.github/workflows/suite-consistency.yml`), the
+  workflow every other pain001 family repository already carries. It
+  runs the core's ecosystem check, pinned at `0926936` (the pain001
+  0.0.95 release), daily and on dispatch, and fails when a family
+  publication (signed release, checksums, registry package, image or
+  website) is missing or disagrees with the suite version. Rendered by
+  pain001's `scripts/render_ecosystem_workflows.py`, not edited here.
+
 ### Fixed
 
 - `scripts/release_notes.py check` reads the version from `Cargo.toml`.
