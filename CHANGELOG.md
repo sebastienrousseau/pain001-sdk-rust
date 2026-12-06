@@ -7,6 +7,17 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance by 0.0.1 in lockstep with the pain001 suite. The
 first release was 0.0.88.
 
+## [Unreleased]
+
+### Fixed
+
+- `scripts/release_notes.py check` reads the version from `Cargo.toml`.
+  It read `pyproject.toml`, which a Rust repository does not have, and
+  failed with `FileNotFoundError`. The release workflow's `publish`
+  step takes the version from the tag and was not affected.
+  `make versions` (and so CI) now runs `check`, so it cannot break
+  unnoticed again.
+
 ## [0.0.95] - 2026-12-06
 
 Release 0.0.95 in lockstep with the pain001 suite. Nothing changed in

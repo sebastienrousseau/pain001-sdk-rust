@@ -64,6 +64,7 @@ complexity:
 # Every restatement of the version agrees with Cargo.toml.
 versions:
 	scripts/verify-release-versions
+	python3 -I scripts/release_notes.py check
 
 # The crate package ships no demo, fuzz, docs, scripts or CI files.
 package-check:
