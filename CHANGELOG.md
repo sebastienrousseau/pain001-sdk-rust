@@ -7,6 +7,61 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance by 0.0.1 in lockstep with the pain001 suite. The
 first release was 0.0.88.
 
+## [0.0.96] - 2026-12-08
+
+Release 0.0.96 in lockstep with the pain001 suite. The crate's
+sources are unchanged; it now requires serde_json 1.0.157. The
+vendored conformance kit is unchanged: core's `conformance/` is
+identical between 0.0.95 and 0.0.96. CI runs against the pain001
+0.0.96 server, pinned in `ci/server-requirements.in`.
+
+### Added
+
+- Suite Consistency (`.github/workflows/suite-consistency.yml`), the
+  workflow every other pain001 family repository already carries. It
+  runs the core's ecosystem check, pinned at `54a865e` (the pain001
+  0.0.96 release), daily and on dispatch, and fails when a family
+  publication (signed release, checksums, registry package, image or
+  website) is missing or disagrees with the suite version. Rendered by
+  pain001's `scripts/render_ecosystem_workflows.py`, not edited here.
+
+### Fixed
+
+- `scripts/release_notes.py check` reads the version from `Cargo.toml`.
+  It read `pyproject.toml`, which a Rust repository does not have, and
+  failed with `FileNotFoundError`. The release workflow's `publish`
+  step takes the version from the tag and was not affected.
+  `make versions` (and so CI) now runs `check`, so it cannot break
+  unnoticed again.
+
+### Changed
+
+- `KEYS.asc` trusts the maintainer's second Secretive key on
+  rousseau-mbp-m1 (SHA256:E8VFg7zU...), as pain001.com's
+  `.github/allowed_signers` does. Without it, a tag signed with that
+  key fails the release workflow's tag check ("No principal
+  matched"), as pain001-sdk-go's v0.0.96 release did.
+- The version moves to 0.0.96 in `Cargo.toml`, both lockfiles,
+  `CITATION.cff`, the `SECURITY.md` and `SUPPORT.md` support tables, the
+  README and manual install snippets, the bug report form, the
+  `KEYS.asc` example and the packaging guide's commands.
+- CI's conformance server moves to pain001[api]==0.0.96; its lock also
+  moves uvicorn 0.54.0 to 0.56.0, since core 0.0.96's `api` extra
+  requires `uvicorn >= 0.55.0`.
+- CI takes taiki-e/install-action 2.90.13 and actions/setup-node 7.2.0
+  (Dependabot #29).
+
+### Security
+
+- serde_json, a runtime dependency, moves 1.0.154 to 1.0.157 in both
+  lockfiles, fixing RUSTSEC-2026-0649 (RawValue from a map skipped JSON
+  validation), RUSTSEC-2026-0650 (stack overflow parsing untrusted
+  input) and RUSTSEC-2026-0659 (non-UTF-8 error message for a `bool`
+  map key). The client parses server responses into `serde_json::Value`,
+  so RUSTSEC-2026-0650 reached it; it uses neither `RawValue` nor `bool`
+  map keys. `Cargo.toml` requires `serde_json = "1.0.157"`, so no
+  affected release resolves for users of the crate either.
+
 ## [0.0.95] - 2026-12-06
 
 Release 0.0.95 in lockstep with the pain001 suite. Nothing changed in

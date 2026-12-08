@@ -42,12 +42,13 @@ everything, against a server it starts. Each CI job maps to a target:
 | Build and unit tests (stable, 1.85.0) | `make build test` | every target, benches included, on stable and the floor |
 | Coverage | `make coverage` | 100% of lines and regions in `src/`, or it fails |
 | Complexity ceilings | `make complexity` | cyclomatic 10, cognitive 15, Halstead difficulty 30, 60 lines per function, 500 per file |
-| Versions, package contents and API breakage | `make versions package-check api-check` | every version restatement; what the crate ships; cargo-semver-checks |
+| Versions, package contents and API breakage | `make versions package-check api-check` | every version restatement and the dated version's release note; what the crate ships; cargo-semver-checks |
 | Dependency policy | `make deny` | RustSec advisories, licences, bans, sources |
 | Conformance kit against pain001 serve | `make conformance` and `make bench-smoke` with `PAIN001_BASE_URL` | the kit, the typed tests, every example, every benchmark once |
 | Docs lint | `make docs-lint` | markdownlint, codespell, REUSE |
 | Manual | `make manual` | MkDocs strict build, API reference, link check |
 | Fuzz | see [Fuzzing](#fuzzing) | 30 seconds per target from the seeds |
+| Suite Consistency (daily and on dispatch) | `make ecosystem-check` in a pain001 checkout (network) | every pain001 family publication (signed releases, checksums, registries, images, website) agrees on the suite version |
 | CodeQL, Scorecard, DCO | none locally | static analysis, supply chain, `Signed-off-by` |
 
 ### Coverage

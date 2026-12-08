@@ -5,6 +5,13 @@
 Direction, not commitments. The suite releases in lockstep, one `0.0.1`
 step at a time; this crate follows core's method surface.
 
+## 0.0.96 (released 2026-12-08)
+
+- In lockstep with pain001 0.0.96: CI tests against it, and the
+  vendored conformance kit matches its `conformance/`.
+- serde_json 1.0.157 or later, clearing three RustSec advisories.
+- Suite Consistency runs the core's ecosystem check daily.
+
 ## 0.0.95 (released 2026-12-06)
 
 - In lockstep with pain001 0.0.95: CI tests against it, and the

@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 """Compose a GitHub release body in the pain001 suite's release shape.
 
-Vendored byte-identical in every pain001 suite repository, with
-tests/test_release_notes.py; change both in pain001 and copy them out.
+Vendored from pain001 (tests/test_release_notes.py there). One local
+change: ``_version`` reads the crate version from Cargo.toml, since a
+Rust repository has no pyproject.toml. Keep it when copying a new
+version in.
 
 The shape, in order: ``## Highlights ⭐️`` (2 to 4 bullets, taken from
 the ``## Highlights`` section of ``releases/v<version>.md``), ``## What's
@@ -215,9 +217,8 @@ def _note(root: Path, version: str) -> str:
 
 
 def _version(root: Path) -> str:
-    data = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
-    version = data.get("project", {}).get("version")
-    return str(version or data["tool"]["poetry"]["version"])
+    data = tomllib.loads((root / "Cargo.toml").read_text(encoding="utf-8"))
+    return str(data["package"]["version"])
 
 
 def check(root: Path) -> str:
