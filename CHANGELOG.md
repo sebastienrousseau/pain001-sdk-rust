@@ -36,6 +36,11 @@ identical between 0.0.95 and 0.0.96. CI runs against the pain001
 
 ### Changed
 
+- `KEYS.asc` trusts the maintainer's second Secretive key on
+  rousseau-mbp-m1 (SHA256:E8VFg7zU...), as pain001.com's
+  `.github/allowed_signers` does. Without it, a tag signed with that
+  key fails the release workflow's tag check ("No principal
+  matched"), as pain001-sdk-go's v0.0.96 release did.
 - The version moves to 0.0.96 in `Cargo.toml`, both lockfiles,
   `CITATION.cff`, the `SECURITY.md` and `SUPPORT.md` support tables, the
   README and manual install snippets, the bug report form, the
