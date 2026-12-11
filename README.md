@@ -175,7 +175,7 @@ first; this crate's first release was 0.0.88.
 | [`pain001.com`][site] | Website and browser demo | Browse documentation and try the library |
 | [`pain001-sdk-go`][go] | Typed Go client for the REST API | Call the REST API from Go services |
 | [`pain001-sdk-java`][java] | Typed Java client for the REST API | Call the REST API from JVM applications |
-| **`pain001-sdk-rust`** | **Typed Rust client for the REST API** | **Call the REST API from Rust programs** |
+| **[`pain001-sdk-rust`](https://github.com/sebastienrousseau/pain001-sdk-rust)** | **Typed Rust client for the REST API** | **Call the REST API from Rust programs** |
 | [`pain001-sdk-dotnet`][dotnet] | Typed .NET client for the REST API | Call the REST API from .NET applications |
 | [`pain001-sdk-cpp`][cpp] | Typed C++ client for the REST API | Call the REST API from C++ programs |
 
