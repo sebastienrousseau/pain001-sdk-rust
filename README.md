@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-sdk-rust/main/.github/demo.gif" alt="cargo run --example basic against a local pain001 server: the SDK reads the server health, generates a pain.001.001.09 file from the conformance kit's synthetic CSV, checks it, and the file's first lines are shown" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-sdk-rust/v1/images/demo-0.0.97.gif" alt="cargo run --example basic against a local pain001 server: the SDK reads the server health, generates a pain.001.001.09 file from the conformance kit's synthetic CSV, checks it, and the file's first lines are shown" width="100%" />
 </p>
 
 ---
@@ -63,7 +63,7 @@
 
 ```toml
 [dependencies]
-pain001-sdk = "0.0.96"
+pain001-sdk = "0.0.97"
 ```
 
 Every release from 0.0.88 on is on crates.io. To try unreleased work,
@@ -76,14 +76,27 @@ pip install 'pain001[api]==0.0.96'
 pain001 serve --host 127.0.0.1 --port 8000
 ```
 
-HTTPS uses rustls through the default `tls` feature. A client that only
-talks to a loopback server over plain HTTP can drop it with
+HTTPS uses rustls through the default `tls` feature, with no OpenSSL or
+C library dependency, so downstream Rust applications can compile
+`pain001-sdk` directly into `musl` static binaries
+(`x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`). A client
+that only talks to a loopback server over plain HTTP can drop TLS with
 `default-features = false`. `cargo add pain001-sdk` does the same as the
-snippet above.
+snippet above. Because this repository is a library crate with no CLI
+executable, it ships no standalone binary, shell completions, manpage,
+runtime container image or Repology-tracked distribution package
+([`docs/packaging.md`](docs/packaging.md),
+[`pkg/README.md`](pkg/README.md)).
 
 ---
 
 ## Requirements
+
+| Component | Minimum toolchain | CI matrix | Toolchain policy |
+| :--- | :--- | :--- | :--- |
+| Rust toolchain (MSRV) | Rust 1.85 (`rust-version` in `Cargo.toml`) | `1.85.0` and `stable` on Ubuntu | Rises only when a dependency update or language feature earns it, in a dedicated commit recorded in `CHANGELOG.md` ([`docs/POLICIES.md`](docs/POLICIES.md)) |
+| pain001 server | `pain001` 0.0.87+ | `pain001[api]==0.0.96` (`ci/server-requirements.in`) | Conformance kit runs against the latest published PyPI server |
+| Runtime & targets | Pure Rust (`ureq` + `rustls`), blocking | Linux (`x86_64`), verified locally on macOS (`aarch64`) | Any target `ureq` and `rustls` support, including `musl` static builds |
 
 - Rust 1.85 or newer (`rust-version` in `Cargo.toml`), built and tested
   in CI on 1.85.0 and stable on Linux ([toolchain policy](docs/POLICIES.md)).
@@ -335,10 +348,13 @@ request or response bodies, which carry payment data, and its `Debug`
 output hides the API key. HTTPS uses rustls with the webpki root store;
 use HTTPS and an API key for any server that is not on loopback. A
 response body is read up to 64 MiB. No `POST` is ever retried. The
-response decoding and error mapping are fuzzed with cargo-fuzz on every
-pull request from committed seeds, and every dependency is checked by
+response decoding and error mapping are fuzzed with cargo-fuzz and
+ClusterFuzzLite on every pull request from committed seeds (replayed in
+`make check`), `dependency-baseline.json` holds third-party package
+counts so additions require review, and every dependency is checked by
 `cargo deny` for RustSec advisories and licences. CodeQL and OpenSSF
-Scorecard run on `main`; releases carry an SBOM and build provenance.
+Scorecard run on `main`; signed tag releases carry a CycloneDX SBOM and
+SLSA Build Level 2 provenance.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -351,11 +367,13 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 [Developer docs](DEVELOPMENT.md) ·
 [Ecosystem map](#the-pain001-sdk-rust-ecosystem)
 
-Also: [Architecture](docs/ARCHITECTURE.md) ·
+Also: [Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md) ·
+[Migration guide](docs/MIGRATION.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Decision records](docs/adr/README.md) ·
 [Conformance kit](conformance/README.md) ·
 [Changelog](CHANGELOG.md) · [Policies](docs/POLICIES.md) ·
-[Packaging](docs/packaging.md) · [Roadmap](docs/ROADMAP.md) ·
+[Packaging](docs/packaging.md) · [Release verification](pkg/VERIFY.md) ·
+[Roadmap](docs/ROADMAP.md) ·
 [Support](SUPPORT.md) · [Governance](GOVERNANCE.md) ·
 [Agent rules](AGENTS.md)
 

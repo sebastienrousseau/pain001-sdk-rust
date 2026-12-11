@@ -66,8 +66,10 @@ jobs:
           toolchain: ${{ matrix.toolchain }}
       - name: Build (benches included)
         run: cargo build --locked --all-targets --all-features
-      - name: Unit tests (live tests report themselves skipped)
-        run: cargo test --locked
+      - name: Unit tests and fuzz seed corpus replay (live tests skip)
+        run: cargo test --locked --all-features
+      - name: README install snippet and Rust doctests
+        run: cargo test --locked --doc
       - name: Benchmark smoke run (round trips skip without a server)
         run: make bench-smoke
 
@@ -100,6 +102,14 @@ jobs:
           tool: cargo-semver-checks@0.51.0
       - name: Every version restatement agrees with Cargo.toml
         run: make versions
+      - name: Third-party dependency baseline
+        run: make dependency-check
+      - name: README template and install snippet check
+        run: make readme-check
+      - name: GNUmakefile DESTDIR install smoke check
+        run: make -f GNUmakefile install-smoke
+      - name: Reproducible crate and release library verification
+        run: make reproducible
       - name: The package ships no repository-only file
         run: make package-check
       - name: API breakage against the last crates.io release
@@ -179,3 +189,14 @@ jobs:
       - name: Server log
         if: failure()
         run: cat "$RUNNER_TEMP/server.log"
+
+  devcontainer:
+    name: Devcontainer image smoke build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build devcontainer image with docker build
+        run: docker build -f .devcontainer/Dockerfile -t pain001-sdk-rust-devcontainer .devcontainer

@@ -94,6 +94,21 @@ updates:
       prefix: "chore"
       include: "scope"
 
+  # The ClusterFuzzLite builder image, pinned by digest.
+  - package-ecosystem: "docker"
+    directory: "/.clusterfuzzlite"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    reviewers:
+      - "sebastienrousseau"
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
   # The manual's build inputs (MkDocs Material), hash-locked.
   - package-ecosystem: "pip"
     directory: "/docs"
