@@ -18,7 +18,7 @@ is unchanged from 0.0.96. CI runs against the latest published `pain001`
 - Tier L3 compliance manifest (`.compliance.yml`), Unix `PREFIX`/`DESTDIR`
   install contract (`GNUmakefile`), `pkg/` distribution and SLSA
   verification guides (`pkg/README.md`, `pkg/VERIFY.md`), and
-  [`docs/MIGRATION.md`](docs/MIGRATION.md).
+  [`docs/MIGRATION.md`](https://github.com/sebastienrousseau/pain001-sdk-rust/blob/main/docs/MIGRATION.md).
 - ClusterFuzzLite PR fuzzing (`.clusterfuzzlite/` and
   `.github/workflows/cflite-pr.yml`) in `code-change` mode over
   `fuzz/fuzz_targets/{response,error}.rs`, plus `tests/fuzz_seeds.rs`
