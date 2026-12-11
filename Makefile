@@ -6,9 +6,9 @@
 CARGO ?= cargo
 CLIPPY_FLAGS := -D warnings -W clippy::cognitive_complexity -W clippy::too_many_lines
 
-.PHONY: manual docs-lint complexity versions package-check api-check check fmt fmt-check lint build test coverage doc deny conformance examples bench bench-smoke regression demo clean
+.PHONY: manual docs-lint complexity dependency-check readme-check reproducible versions package-check api-check check fmt fmt-check lint build test coverage doc deny conformance examples bench bench-smoke regression demo clean
 
-check: fmt-check lint build test coverage doc deny versions package-check complexity
+check: fmt-check lint build test coverage doc deny versions dependency-check readme-check package-check complexity
 
 fmt:
 	$(CARGO) fmt
@@ -24,7 +24,8 @@ build:
 	$(CARGO) build --locked --all-targets --all-features
 
 test:
-	$(CARGO) test --locked
+	$(CARGO) test --locked --all-features
+	$(CARGO) test --locked --doc
 
 # 100% of lines and regions in src/, or the target fails. Needs
 # cargo-llvm-cov (`cargo install cargo-llvm-cov --locked`) and the
@@ -51,6 +52,7 @@ manual:
 # Needs node (npx), codespell and reuse (`pipx install codespell reuse`).
 docs-lint:
 	npx --yes markdownlint-cli2@0.23.3 "**/*.md"
+	scripts/readme-check.sh
 	codespell
 	reuse lint
 
@@ -65,6 +67,15 @@ complexity:
 versions:
 	scripts/verify-release-versions
 	python3 -I scripts/release_notes.py check
+
+dependency-check:
+	python3 -I scripts/dependency-gate.py
+
+readme-check:
+	scripts/readme-check.sh
+
+reproducible:
+	scripts/check-reproducible.sh
 
 # The crate package ships no demo, fuzz, docs, scripts or CI files.
 package-check:

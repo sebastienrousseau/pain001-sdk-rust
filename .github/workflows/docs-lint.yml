@@ -35,6 +35,9 @@ jobs:
       - name: Markdown style (markdownlint-cli2, configured in .markdownlint-cli2.jsonc)
         run: npx --yes markdownlint-cli2@0.23.3 "**/*.md"
 
+      - name: README template check
+        run: scripts/readme-check.sh
+
   codespell:
     name: codespell
     runs-on: ubuntu-latest

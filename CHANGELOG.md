@@ -7,6 +7,38 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance by 0.0.1 in lockstep with the pain001 suite. The
 first release was 0.0.88.
 
+## [0.0.97] - 2026-12-11
+
+Release 0.0.97 in lockstep with the pain001 suite. The public Rust API
+is unchanged from 0.0.96. CI runs against the latest published `pain001`
+0.0.96 server (`ci/server-requirements.in`).
+
+### Added
+
+- Tier L3 compliance manifest (`.compliance.yml`), Unix `PREFIX`/`DESTDIR`
+  install contract (`GNUmakefile`), `pkg/` distribution and SLSA
+  verification guides (`pkg/README.md`, `pkg/VERIFY.md`), and
+  [`docs/MIGRATION.md`](https://github.com/sebastienrousseau/pain001-sdk-rust/blob/main/docs/MIGRATION.md).
+- ClusterFuzzLite PR fuzzing (`.clusterfuzzlite/` and
+  `.github/workflows/cflite-pr.yml`) in `code-change` mode over
+  `fuzz/fuzz_targets/{response,error}.rs`, plus `tests/fuzz_seeds.rs`
+  replaying every committed seed in `fuzz/seeds/` during `make check`.
+- Reproducible crate and library verification (`make reproducible` and
+  `scripts/check-reproducible.sh`), a committed dependency baseline
+  (`dependency-baseline.json` and `scripts/dependency-gate.py`), README
+  template and install snippet checks (`scripts/readme-check.sh`), and a
+  CI `.devcontainer` Docker build smoke job.
+
+### Changed
+
+- Version moves to `0.0.97` in `Cargo.toml`, `Cargo.lock`,
+  `fuzz/Cargo.lock`, `CITATION.cff`, `SECURITY.md`, `SUPPORT.md`,
+  `README.md`, `docs/index.md`, `docs/packaging.md`, `KEYS.asc`,
+  `.github/ISSUE_TEMPLATE/bug_report.yml`, and `releases/v0.0.97.md`.
+- `README.md` serves the visual demo GIF from `cloudcdn.pro`, adds the
+  minimum-toolchain policy matrix in `## Requirements`, and links the
+  family implementation plan and migration guide.
+
 ## [0.0.96] - 2026-12-08
 
 Release 0.0.96 in lockstep with the pain001 suite. The crate's
