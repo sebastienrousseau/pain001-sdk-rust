@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 [package]
 name = "pain001-sdk"
-version = "0.0.97"
+version = "0.0.98"
 edition = "2021"
 rust-version = "1.85"
 description = "Typed blocking client for the pain001 REST API (ISO 20022 pain.001 and pain.008)"
@@ -50,7 +50,7 @@ internals = []
 unexpected_cfgs = { level = "warn", check-cfg = ["cfg(fuzzing)"] }
 
 [dependencies]
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 thiserror = "2.0.21"
 ureq = { version = "3.5.1", default-features = false }

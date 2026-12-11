@@ -12,7 +12,7 @@ SLSA Build Level 2 provenance attestations.
 git clone https://github.com/sebastienrousseau/pain001-sdk-rust
 cd pain001-sdk-rust
 git config gpg.ssh.allowedSignersFile KEYS.asc
-git verify-tag v0.0.97
+git verify-tag v0.0.98
 ```
 
 `KEYS.asc` is in OpenSSH `allowed-signers` format; its git history is the
@@ -21,24 +21,24 @@ trust log.
 ## 2. Verify the release assets and CycloneDX SBOM checksums
 
 ```sh
-gh release download v0.0.97 -R sebastienrousseau/pain001-sdk-rust
+gh release download v0.0.98 -R sebastienrousseau/pain001-sdk-rust
 sha256sum -c SHA256SUMS
 ```
 
 ## 3. Verify SLSA build provenance
 
 ```sh
-gh attestation verify pain001-sdk-0.0.97.crate \
+gh attestation verify pain001-sdk-0.0.98.crate \
   -R sebastienrousseau/pain001-sdk-rust
-gh attestation verify pain001-sdk-0.0.97.cdx.json \
+gh attestation verify pain001-sdk-0.0.98.cdx.json \
   -R sebastienrousseau/pain001-sdk-rust
 ```
 
 ## 4. Test the crate archive completely offline
 
 ```sh
-tar -xzf pain001-sdk-0.0.97.crate
-cd pain001-sdk-0.0.97
+tar -xzf pain001-sdk-0.0.98.crate
+cd pain001-sdk-0.0.98
 cargo test --locked --offline --all-features
 ```
 

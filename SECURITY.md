@@ -6,8 +6,8 @@
 
 | Version | Status | Security fixes |
 | :--- | :--- | :--- |
-| `0.0.97` | Current | Yes |
-| `0.0.96` | Prior | No: upgrade to 0.0.97 |
+| `0.0.98` | Current | Yes |
+| `0.0.97` | Prior | No: upgrade to 0.0.98 |
 
 The latest release, in lockstep with the pain001 suite, receives
 security fixes; an older release is fixed by upgrading, since each step
