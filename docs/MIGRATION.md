@@ -52,7 +52,7 @@ OpenAPI generators produce unergonomic `Option<Box<...>>` hierarchies
 and do not distinguish a `422` row/scheme refusal from a `422` request
 schema error.
 
-1. Add `pain001-sdk = "0.0.97"` in `Cargo.toml` (drop `default-features = false`
+1. Add `pain001-sdk = "0.0.98"` in `Cargo.toml` (drop `default-features = false`
    only when talking exclusively over loopback HTTP without TLS).
 2. Match `Err(Error::Refused { response, .. })` on `client.generate(...)`
    to iterate `response.validation_errors` and

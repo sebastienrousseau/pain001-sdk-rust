@@ -4,7 +4,7 @@
 # included with pymdownx.snippets (docs/project/*.md), not copied.
 site_name: pain001-sdk-rust
 site_description: A typed, blocking Rust client for the pain001 REST API.
-site_url: https://sebastienrousseau.github.io/pain001-sdk-rust/
+site_url: https://sebastienrousseau.com/pain001-sdk-rust/
 copyright: '&copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>'
 repo_url: https://github.com/sebastienrousseau/pain001-sdk-rust
 repo_name: sebastienrousseau/pain001-sdk-rust
@@ -62,7 +62,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - API reference (docs.rs): https://docs.rs/pain001-sdk
-  - API reference (main): https://sebastienrousseau.github.io/pain001-sdk-rust/api/pain001_sdk/
+  - API reference (main): https://sebastienrousseau.com/pain001-sdk-rust/api/pain001_sdk/
   - Architecture: ARCHITECTURE.md
   - Migration: MIGRATION.md
   - Ecosystem comparison: COMPARISON.md

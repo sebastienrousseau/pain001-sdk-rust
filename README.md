@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-sdk-rust logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001-sdk-rust/v1/logos/pain001-sdk-rust.svg" alt="pain001-sdk-rust logo" width="128" />
 </p>
 
 <h1 align="center">pain001-sdk-rust</h1>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001-sdk-rust/v1/images/demo-0.0.97.gif" alt="cargo run --example basic against a local pain001 server: the SDK reads the server health, generates a pain.001.001.09 file from the conformance kit's synthetic CSV, checks it, and the file's first lines are shown" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-sdk-rust/v1/images/demo-0.0.98.gif" alt="cargo run --example basic against a local pain001 server: the SDK reads the server health, generates a pain.001.001.09 file from the conformance kit's synthetic CSV, checks it, and the file's first lines are shown" width="100%" />
 </p>
 
 ---
@@ -63,7 +63,7 @@
 
 ```toml
 [dependencies]
-pain001-sdk = "0.0.97"
+pain001-sdk = "0.0.98"
 ```
 
 Every release from 0.0.88 on is on crates.io. To try unreleased work,
@@ -72,7 +72,7 @@ depend on the repository instead:
 The client needs a running pain001 server, which is a Python package:
 
 ```sh
-pip install 'pain001[api]==0.0.96'
+pip install 'pain001[api]==0.0.97'
 pain001 serve --host 127.0.0.1 --port 8000
 ```
 
@@ -95,13 +95,13 @@ runtime container image or Repology-tracked distribution package
 | Component | Minimum toolchain | CI matrix | Toolchain policy |
 | :--- | :--- | :--- | :--- |
 | Rust toolchain (MSRV) | Rust 1.85 (`rust-version` in `Cargo.toml`) | `1.85.0` and `stable` on Ubuntu | Rises only when a dependency update or language feature earns it, in a dedicated commit recorded in `CHANGELOG.md` ([`docs/POLICIES.md`](docs/POLICIES.md)) |
-| pain001 server | `pain001` 0.0.87+ | `pain001[api]==0.0.96` (`ci/server-requirements.in`) | Conformance kit runs against the latest published PyPI server |
+| pain001 server | `pain001` 0.0.87+ | `pain001[api]==0.0.97` (`ci/server-requirements.in`) | Conformance kit runs against the latest published PyPI server |
 | Runtime & targets | Pure Rust (`ureq` + `rustls`), blocking | Linux (`x86_64`), verified locally on macOS (`aarch64`) | Any target `ureq` and `rustls` support, including `musl` static builds |
 
 - Rust 1.85 or newer (`rust-version` in `Cargo.toml`), built and tested
   in CI on 1.85.0 and stable on Linux ([toolchain policy](docs/POLICIES.md)).
 - A pain001 server to talk to. CI runs the conformance kit in
-  `conformance/` against pain001 0.0.96, the latest release, pinned in
+  `conformance/` against pain001 0.0.97, the latest release, pinned in
   `ci/server-requirements.in`.
 - No async runtime: every call blocks the calling thread. Any platform
   ureq and rustls support; CI runs on Linux, development happens on macOS.
@@ -173,8 +173,11 @@ first; this crate's first release was 0.0.88.
 | [`pain001-plugin-template`][template] | Cookiecutter plugin scaffold | Develop an external loader or validator |
 | [`pain001-fast`][fast] | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
 | [`pain001.com`][site] | Website and browser demo | Browse documentation and try the library |
-| [`pain001-sdk-go`][go], [`-java`][java], [`-dotnet`][dotnet], [`-cpp`][cpp] | Typed clients in other languages | Call pain001 from Go, Java, .NET or C++ |
-| **`pain001-sdk-rust`** | Typed Rust client for the REST API | Call pain001 from a Rust service |
+| [`pain001-sdk-go`][go] | Typed Go client for the REST API | Call the REST API from Go services |
+| [`pain001-sdk-java`][java] | Typed Java client for the REST API | Call the REST API from JVM applications |
+| **[`pain001-sdk-rust`](https://github.com/sebastienrousseau/pain001-sdk-rust)** | **Typed Rust client for the REST API** | **Call the REST API from Rust programs** |
+| [`pain001-sdk-dotnet`][dotnet] | Typed .NET client for the REST API | Call the REST API from .NET applications |
+| [`pain001-sdk-cpp`][cpp] | Typed C++ client for the REST API | Call the REST API from C++ programs |
 
 ---
 
@@ -362,7 +365,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-[User manual](https://sebastienrousseau.github.io/pain001-sdk-rust/) ·
+[User manual](https://sebastienrousseau.com/pain001-sdk-rust/) ·
 [API reference (docs.rs)](https://docs.rs/pain001-sdk) ·
 [Developer docs](DEVELOPMENT.md) ·
 [Ecosystem map](#the-pain001-sdk-rust-ecosystem)
@@ -403,6 +406,8 @@ This project is dual-licensed under either:
 - MIT License ([`LICENSE-MIT`](LICENSE-MIT) or <https://opensource.org/licenses/MIT>)
 
 at your option. Dependencies keep their own licences.
+
+Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>.
 
 [core]: https://github.com/sebastienrousseau/pain001
 [mcp]: https://github.com/sebastienrousseau/pain001-mcp

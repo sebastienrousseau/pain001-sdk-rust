@@ -6,7 +6,7 @@
 
 - [README.md](https://github.com/sebastienrousseau/pain001-sdk-rust/blob/main/README.md): install, quick start, configuration and the
   example index.
-- [The user manual](https://sebastienrousseau.github.io/pain001-sdk-rust/),
+- [The user manual](https://sebastienrousseau.com/pain001-sdk-rust/),
   built from [`docs/`](https://github.com/sebastienrousseau/pain001-sdk-rust/tree/main/docs), and the API reference on
   [docs.rs](https://docs.rs/pain001-sdk).
 - [`examples/`](https://github.com/sebastienrousseau/pain001-sdk-rust/tree/main/examples): one runnable program per method, each run
@@ -17,8 +17,8 @@
 
 | Version | Status | Supported |
 | :--- | :--- | :--- |
-| `0.0.97` | Current | Yes |
-| `0.0.96` | Prior | No: upgrade to 0.0.97 |
+| `0.0.98` | Current | Yes |
+| `0.0.97` | Prior | No: upgrade to 0.0.98 |
 
 The latest release is supported. Versions advance by `0.0.1` in lockstep
 with the pain001 suite, so upgrading is the fix for an older one.

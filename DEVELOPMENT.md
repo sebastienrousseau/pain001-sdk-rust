@@ -5,7 +5,7 @@
 The single entry point for working on `pain001-sdk-rust`: the toolchain,
 every CI gate and how to run it locally, the test layout, and how a
 release is made. Links point at the repository, so they work both on
-GitHub and in the [user manual](https://sebastienrousseau.github.io/pain001-sdk-rust/).
+GitHub and in the [user manual](https://sebastienrousseau.com/pain001-sdk-rust/).
 
 ## Toolchain
 

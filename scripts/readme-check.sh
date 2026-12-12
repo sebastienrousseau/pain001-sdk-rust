@@ -55,10 +55,16 @@ if grep -q 'raw\.githubusercontent\.com' "$readme"; then
   exit 1
 fi
 
-grep -qF 'src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg"' "$readme" || {
-  echo "readme-check: missing canonical cloudcdn.pro logo URL" >&2
+logo="https://cloudcdn.pro/${project}/v1/logos/${project}.svg"
+grep -qF "src=\"${logo}\"" "$readme" || {
+  echo "readme-check: missing canonical cloudcdn.pro logo URL ${logo}" >&2
   exit 1
 }
+
+if grep -q $'\xe2\x80\x94' "$readme"; then
+  echo "readme-check: em dash (U+2014) forbidden in $readme" >&2
+  exit 1
+fi
 
 demo="https://cloudcdn.pro/${project}/v1/images/demo-${version}.gif"
 grep -qF "src=\"${demo}\"" "$readme" || {

@@ -7,6 +7,34 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance by 0.0.1 in lockstep with the pain001 suite. The
 first release was 0.0.88.
 
+## [0.0.98] - 2026-12-11
+
+Release 0.0.98 in lockstep with the pain001 suite. The public Rust API
+is unchanged from `0.0.97`, and the vendored conformance kit is
+unchanged. CI runs against the latest published `pain001` 0.0.97 server
+(`ci/server-requirements.in`).
+
+### Changed
+
+- Version moves to `0.0.98` in `Cargo.toml`, `Cargo.lock`,
+  `fuzz/Cargo.lock`, `CITATION.cff`, `SECURITY.md`, `SUPPORT.md`,
+  `README.md`, `docs/index.md`, `docs/MIGRATION.md`, `docs/packaging.md`,
+  `pkg/VERIFY.md`, `KEYS.asc`, `.github/ISSUE_TEMPLATE/bug_report.yml`,
+  and `releases/v0.0.98.md`.
+- CI's conformance server pin moves from `pain001[api]==0.0.96` to
+  `pain001[api]==0.0.97` in `ci/server-requirements.in` and hash-locked
+  `ci/server-requirements.txt`.
+- `README.md`, `.github/demo.gif` and `scripts/readme-check.sh` enforce
+  the project-specific `cloudcdn.pro/pain001-sdk-rust` logo and
+  `demo-0.0.98.gif`, list all 14 ecosystem components individually, point
+  the user manual to `https://sebastienrousseau.com/pain001-sdk-rust/`,
+  and include the canonical author copyright line.
+- CI updates `taiki-e/install-action` to 2.90.16 (Dependabot #34) and
+  `.clusterfuzzlite/Dockerfile` `oss-fuzz-base/base-builder-rust` to
+  digest `44ed96e` (Dependabot #33).
+- `serde`, `serde_core` and `serde_derive` move from yanked `1.0.229` to
+  `1.0.230` in `Cargo.toml`, `Cargo.lock` and `fuzz/Cargo.lock`.
+
 ## [0.0.97] - 2026-12-11
 
 Release 0.0.97 in lockstep with the pain001 suite. The public Rust API

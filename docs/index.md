@@ -9,7 +9,7 @@ it, proven against the suite's conformance kit in CI.
 
 ```toml
 [dependencies]
-pain001-sdk = "0.0.97"
+pain001-sdk = "0.0.98"
 ```
 
 ```rust
@@ -30,7 +30,7 @@ fn main() -> Result<(), Error> {
 | You want to | Read |
 | :--- | :--- |
 | Install it and make a first call | [the README](https://github.com/sebastienrousseau/pain001-sdk-rust#readme) |
-| Look up a type or method | the API reference on [docs.rs](https://docs.rs/pain001-sdk), or [this site's copy](https://sebastienrousseau.github.io/pain001-sdk-rust/api/pain001_sdk/) built from `main` |
+| Look up a type or method | the API reference on [docs.rs](https://docs.rs/pain001-sdk), or [this site's copy](https://sebastienrousseau.com/pain001-sdk-rust/api/pain001_sdk/) built from `main` |
 | See every method run | [the examples](https://github.com/sebastienrousseau/pain001-sdk-rust/tree/main/examples) |
 | Understand how a call works | [Architecture](ARCHITECTURE.md) and the [decision records](adr/README.md) |
 | Compare it with the other SDKs | [Ecosystem comparison](COMPARISON.md) |
